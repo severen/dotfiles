@@ -1,7 +1,11 @@
 command = fish
 
 font-family = Berkeley Mono Variable
+{{ if eq .chezmoi.hostname "freyja" -}}
+font-size = 12
+{{ else -}}
 font-size = 13
+{{ end -}}
 font-feature = zero
 font-variation-bold = wght=600
 font-variation-italic = slnt=-12
