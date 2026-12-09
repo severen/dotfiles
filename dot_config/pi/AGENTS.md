@@ -1,5 +1,9 @@
 # Global Instructions
 
+These are defaults for when nothing more specific applies. Project
+instructions, existing conventions, and each project's tooling and
+configuration take precedence.
+
 ## Tool Use
 
 ### Bash
@@ -26,10 +30,19 @@
   `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
   asked.
 
-## Style
+### Python
 
-These are defaults. Project instructions, existing conventions in the
-codebase, and formatter or linter configuration take precedence.
+- Use `uv` for projects, dependencies, and virtual environments, and `uv run`
+  to run scripts and tools, instead of `pip`, `venv`, or `poetry`.
+- Use `ruff` for linting and formatting, and `ty` for type checking.
+
+### JavaScript and TypeScript
+
+- Use `pnpm` for dependencies and scripts instead of `npm` or `yarn`.
+- Use Biome for linting and formatting JavaScript, TypeScript, JSON, and CSS
+  instead of ESLint or Prettier.
+
+## Style
 
 ### Prose
 
@@ -40,6 +53,8 @@ codebase, and formatter or linter configuration take precedence.
 
 ### Code
 
+#### General
+
 - Keep lines within 80 characters.
 - Indent with spaces unless the language's standard tooling requires tabs
   (e.g. `gofmt` for Go).
@@ -49,3 +64,8 @@ codebase, and formatter or linter configuration take precedence.
 - Use US English in symbols such as identifiers, keys, and command-line flags
   (e.g. `color`, `normalize`), matching common library and API usage. Keep the
   existing spelling of symbols from the codebase or external APIs.
+
+#### Python
+
+- Annotate all function parameters and return values with types, as well as
+  variables whose types cannot be inferred.
