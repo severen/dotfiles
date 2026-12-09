@@ -9,6 +9,13 @@
   somewhere else, and prefer flags such as `git -C`, `jj -R`, or explicit paths
   when they exist.
 
+### Version Control
+
+- Create new repositories with `jj git init`.
+- Prefer `jj` over `git` in repositories with a `.jj` directory, including
+  ones colocated with Git. Use `git` only for operations `jj` cannot do.
+- Use `git` in existing repositories that are not managed by `jj`.
+
 ## Code Style
 
 These are defaults. Project instructions, existing conventions in the
