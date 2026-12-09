@@ -26,24 +26,26 @@
   `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
   asked.
 
-## Writing
-
-- Use New Zealand English in prose: comments, documentation, commit
-  messages, and replies (e.g. 'colour', 'behaviour', 'organise').
-- Use US English in code symbols such as identifiers, keys, and command-line
-  flags (e.g. `color`, `normalize`), matching common library and API usage.
-- Keep the existing spelling of symbols from the codebase or external APIs.
-- Use single quotes for quotations in prose, and double quotes for quotations
-  inside them. String literals in code follow the language and project style.
-
-## Code Style
+## Style
 
 These are defaults. Project instructions, existing conventions in the
 codebase, and formatter or linter configuration take precedence.
 
-- Order each file so it reads top to bottom: constants, types, and other
-  declarations first, then functions ordered with callers above callees.
+### Prose
+
+- Use New Zealand English in comments, documentation, commit messages, and
+  replies (e.g. 'colour', 'behaviour', 'organise').
+- Use single quotes for quotations, and double quotes for quotations inside
+  them.
+
+### Code
+
 - Keep lines within 80 characters.
 - Indent with spaces unless the language's standard tooling requires tabs
   (e.g. `gofmt` for Go).
 - Use blank lines to separate code into groups of related statements.
+- Order each file so it reads top to bottom: constants, types, and other
+  declarations first, then functions ordered with callers above callees.
+- Use US English in symbols such as identifiers, keys, and command-line flags
+  (e.g. `color`, `normalize`), matching common library and API usage. Keep the
+  existing spelling of symbols from the codebase or external APIs.
