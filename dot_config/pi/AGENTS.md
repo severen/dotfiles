@@ -19,6 +19,12 @@
 - Prefer `jj` over `git` in repositories with a `.jj` directory, including
   ones colocated with Git. Use `git` only for operations `jj` cannot do.
 - Use `git` in existing repositories that are not managed by `jj`.
+- Ask before changing shared history: pushing, moving or deleting bookmarks,
+  or rewriting commits that are already on a remote.
+- Commits whose descriptions start with `wip:` or `private:` are local work
+  that `jj` refuses to push (see `git.private-commits` in
+  `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
+  asked.
 
 ## Code Style
 
