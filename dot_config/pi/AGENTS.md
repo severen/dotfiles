@@ -26,6 +26,16 @@
   `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
   asked.
 
+## Writing
+
+- Use New Zealand English in prose: comments, documentation, commit
+  messages, and replies (e.g. 'colour', 'behaviour', 'organise').
+- Use US English in code symbols such as identifiers, keys, and command-line
+  flags (e.g. `color`, `normalize`), matching common library and API usage.
+- Keep the existing spelling of symbols from the codebase or external APIs.
+- Use single quotes for quotations in prose, and double quotes for quotations
+  inside them. String literals in code follow the language and project style.
+
 ## Code Style
 
 These are defaults. Project instructions, existing conventions in the
