@@ -8,6 +8,10 @@
   with `cd` into that directory. Only `cd` when a command really has to run
   somewhere else, and prefer flags such as `git -C`, `jj -R`, or explicit paths
   when they exist.
+- Use `rg` and `fd` instead of `grep` and `find`.
+- Never run commands that open an editor or wait for input, such as `jj
+  describe` without `-m`, `jj split`, or `git rebase -i`. Pass messages and
+  options as arguments instead.
 
 ### Version Control
 
