@@ -10,6 +10,15 @@ args = [
   'difft --color=always {{ "{{ .Destination }} {{ .Target }}" }} | less'
 ]
 
+[merge]
+command = "nvim"
+args = [
+  "-d",
+  {{ "\"{{ .Destination }}\"" }},
+  {{ "\"{{ .Source }}\"" }},
+  {{ "\"{{ .Target }}\"" }},
+]
+
 [age]
 identity = "~/.config/chezmoi/key.txt"
 recipient = "age19vkzqxsxfndz60kcg490tm50a2q4mh0j2m8ldrg7tks2chdppunsfpz2jp"
