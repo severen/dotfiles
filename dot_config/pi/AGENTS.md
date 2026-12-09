@@ -13,6 +13,8 @@ configuration take precedence.
   somewhere else, and prefer flags such as `git -C`, `jj -R`, or explicit paths
   when they exist.
 - Use `rg` and `fd` instead of `grep` and `find`.
+- Prefer single quotes for literal shell strings; use double quotes when you
+  need expansion or a literal contains a single quote.
 - Never run commands that open an editor or wait for input, such as `jj
   describe` without `-m`, `jj split`, or `git rebase -i`. Pass messages and
   options as arguments instead.
@@ -46,10 +48,14 @@ configuration take precedence.
 
 ### Prose
 
-- Use New Zealand English in comments, documentation, commit messages, and
-  replies (e.g. 'colour', 'behaviour', 'organise').
-- Use single quotes for quotations, and double quotes for quotations inside
-  them.
+These rules apply to replies, code comments, commit messages and
+descriptions, documentation, and other human-readable text.
+
+- Use New Zealand English (e.g. 'colour', 'behaviour', 'organise').
+- Use single quotes for quotations, and double quotes only for a quotation
+  nested inside one (e.g. 'It printed "no such file" and exited.').
+- Do not use double quotes for emphasis or scare quotes.
+- Use straight quotes, not typographic quotes.
 
 ### Code
 
