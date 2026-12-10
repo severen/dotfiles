@@ -13,6 +13,8 @@ Changes take effect after `/reload` in a running session.
 - `handoff/`: `/handoff` command that drafts a prompt for a new session.
 - `notify/`: OSC 777 desktop notification when a run ends while the terminal
   is unfocused.
+- `questionnaire/`: tool for asking one or more questions in the TUI; a single
+  question uses an option list, several use tabs.
 - `sitehost/`: model provider for the SiteHost AI Platform.
 - `testing/`: shared test helpers, not an extension (it has no `index.ts`).
 
