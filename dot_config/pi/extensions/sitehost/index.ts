@@ -73,6 +73,28 @@ const CONFIGS: Record<string, Partial<ChatModelConfig>> = {
       max: null,
     },
   },
+  "Qwen/Qwen4-35B-A3B": {
+    name: "Qwen 4 35B A3B (SiteHost NZ)",
+    input: ["text", "image"],
+    reasoning: true,
+    contextWindow: 1048576,
+    // TODO: confirm the output cap. Nothing in the API enforces one, so this
+    // assumes the one-eighth-of-the-context-window rule the entries above use.
+    maxTokens: 131072,
+    // TODO: confirm pricing. Copied from Qwen 3.8, which is almost certainly
+    // wrong for a different model.
+    cost: { input: 0.28, output: 2.62, cacheRead: 0.04, cacheWrite: 0 },
+    // Qwen 4 accepts none, low, high and xhigh, and rejects the rest.
+    thinkingLevelMap: {
+      off: "none",
+      minimal: null,
+      low: "low",
+      medium: null,
+      high: "high",
+      xhigh: "xhigh",
+      max: null,
+    },
+  },
 };
 
 export default function (pi: ExtensionAPI) {

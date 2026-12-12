@@ -6,7 +6,7 @@
     "+codemode"
   ],
   "enabledModels": [
-    "sitehost/Qwen/Qwen3.8-27B",
+    "sitehost/Qwen/Qwen4-35B-A3B",
     "sitehost/deepseek/DeepSeek-V4.1-Flash",
     "claude-code/claude-opus-5-5",
     "claude-code/claude-mythos-5-2",
