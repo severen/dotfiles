@@ -13,6 +13,11 @@ configuration take precedence.
   somewhere else, and prefer flags such as `git -C`, `jj -R`, or explicit paths
   when they exist.
 - Use `rg` and `fd` instead of `grep` and `find`.
+- Use `jaq` instead of scripts to query and transform JSON, YAML, TOML, and
+  XML (via `--from` and `--to`), unless the filter would grow past a few
+  lines. It differs from `jq` in places; see <https://gedenkt.at/jaq/manual/>.
+  It represents XML elements as `{t: tag, a: {attributes}, c: [children]}`,
+  with text as strings (including whitespace between elements).
 - Prefer single quotes for literal shell strings; use double quotes when you
   need expansion or a literal contains a single quote.
 - Never run commands that open an editor or wait for input, such as `jj
