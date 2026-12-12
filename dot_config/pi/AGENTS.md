@@ -36,6 +36,9 @@ configuration take precedence.
   that `jj` refuses to push (see `git.private-commits` in
   `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
   asked.
+- Use the squash workflow: `jj describe -m <description>` to name the work,
+  `jj new` to start an empty scratch change, then `jj squash` (optionally
+  with file paths) to move changes into the named commit.
 
 ### Python
 
