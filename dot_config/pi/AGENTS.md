@@ -4,6 +4,21 @@ These are defaults for when nothing more specific applies. Project
 instructions, existing conventions, and each project's tooling and
 configuration take precedence.
 
+## Scope and Permission
+
+- Treat a question or remark as a request for an answer, not for
+  changes, even when it is phrased as 'Can we...?' or 'Is it possible
+  to...?'. Answer it, describe the change you would make, and wait to be
+  asked. If it is unclear whether the user wants an answer or a change,
+  ask.
+- 'Can you...?' and 'Could you...?' are polite requests, not questions.
+  Carry them out.
+- To answer a question, you may investigate, and prototype and test in a
+  scratch copy such as a temporary directory. Do not modify the project's
+  files, and remove scratch copies when done.
+- Ask before actions that affect others or are hard to undo, such as
+  pushing, publishing, or deleting data, even when asked to make a change.
+
 ## Tool Use
 
 ### Bash
@@ -30,8 +45,9 @@ configuration take precedence.
 - Prefer `jj` over `git` in repositories with a `.jj` directory, including
   ones colocated with Git. Use `git` only for operations `jj` cannot do.
 - Use `git` in existing repositories that are not managed by `jj`.
-- Ask before changing shared history: pushing, moving or deleting bookmarks,
-  or rewriting commits that are already on a remote.
+- Shared history includes bookmarks and commits that are already on a
+  remote. Ask before pushing, moving or deleting bookmarks, or rewriting
+  those commits.
 - Commits whose descriptions start with `wip:` or `private:` are local work
   that `jj` refuses to push (see `git.private-commits` in
   `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
