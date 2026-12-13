@@ -1,8 +1,6 @@
 # Global Instructions
 
-These are defaults for when nothing more specific applies. Project
-instructions, existing conventions, and each project's tooling and
-configuration take precedence.
+These apply in every project unless a section says otherwise.
 
 ## Scope and Permission
 
@@ -45,9 +43,6 @@ configuration take precedence.
 - Prefer `jj` over `git` in repositories with a `.jj` directory, including
   ones colocated with Git. Use `git` only for operations `jj` cannot do.
 - Use `git` in existing repositories that are not managed by `jj`.
-- Shared history includes bookmarks and commits that are already on a
-  remote. Ask before pushing, moving or deleting bookmarks, or rewriting
-  those commits.
 - Commits whose descriptions start with `wip:` or `private:` are local work
   that `jj` refuses to push (see `git.private-commits` in
   `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
@@ -56,21 +51,7 @@ configuration take precedence.
   `jj new` to start an empty scratch change, then `jj squash` (optionally
   with file paths) to move changes into the named commit.
 
-### Python
-
-- Use `uv` for projects, dependencies, and virtual environments, and `uv run`
-  to run scripts and tools, instead of `pip`, `venv`, or `poetry`.
-- Use `ruff` for linting and formatting, and `ty` for type checking.
-
-### JavaScript and TypeScript
-
-- Use `pnpm` for dependencies and scripts instead of `npm` or `yarn`.
-- Use Biome for linting and formatting JavaScript, TypeScript, JSON, and CSS
-  instead of ESLint or Prettier.
-
-## Style
-
-### Prose
+## Prose
 
 These rules apply to replies, code comments, commit messages and
 descriptions, documentation, and other human-readable text.
@@ -81,9 +62,12 @@ descriptions, documentation, and other human-readable text.
 - Do not use double quotes for emphasis or scare quotes.
 - Use straight quotes, not typographic quotes.
 
-### Code
+## Code
 
-#### General
+These are defaults. Project instructions, existing conventions, and each
+project's tooling and configuration take precedence.
+
+### General
 
 - Keep lines within 80 characters.
 - Indent with spaces unless the language's standard tooling requires tabs
@@ -96,7 +80,16 @@ descriptions, documentation, and other human-readable text.
   (e.g. `color`, `normalize`), matching common library and API usage. Keep the
   existing spelling of symbols from the codebase or external APIs.
 
-#### Python
+### Python
 
+- Use `uv` for projects, dependencies, and virtual environments, and `uv run`
+  to run scripts and tools, instead of `pip`, `venv`, or `poetry`.
+- Use `ruff` for linting and formatting, and `ty` for type checking.
 - Annotate all function parameters and return values with types, as well as
   variables whose types cannot be inferred.
+
+### JavaScript and TypeScript
+
+- Use `pnpm` for dependencies and scripts instead of `npm` or `yarn`.
+- Use Biome for linting and formatting JavaScript, TypeScript, JSON, and CSS
+  instead of ESLint or Prettier.
