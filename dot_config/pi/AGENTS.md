@@ -43,13 +43,17 @@ These apply in every project unless a section says otherwise.
 - Prefer `jj` over `git` in repositories with a `.jj` directory, including
   ones colocated with Git. Use `git` only for operations `jj` cannot do.
 - Use `git` in existing repositories that are not managed by `jj`.
+- Use the squash workflow: `jj describe -m <description>` to name the work,
+  `jj new` to start an empty scratch change, then `jj squash` (optionally
+  with file paths) to move changes into the named commit.
 - Commits whose descriptions start with `wip:` or `private:` are local work
   that `jj` refuses to push (see `git.private-commits` in
   `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
   asked.
-- Use the squash workflow: `jj describe -m <description>` to name the work,
-  `jj new` to start an empty scratch change, then `jj squash` (optionally
-  with file paths) to move changes into the named commit.
+- Keep commits bisectable: each should be one logical change, with its
+  tests, that builds and passes the tests on its own. Split large changes
+  into steps that each work, rather than breaking something and fixing it
+  in a later commit.
 
 ## Prose
 
