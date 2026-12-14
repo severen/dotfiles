@@ -12,12 +12,6 @@ if status is-interactive
     atuin init --disable-up-arrow fish | source
   end
 
-  # Set fzf's colour scheme to Catppuccin Mocha.
-  set -x FZF_DEFAULT_OPTS \
-   "--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8 \
-    --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
-    --color=marker:#f5e0dc,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8"
-
   # Enable Vim modal editing mixed with Fish's default key bindings. In
   # particular, this keeps Ctrl + F bound for accepting a completion.
   fish_hybrid_key_bindings
@@ -137,4 +131,21 @@ if status is-interactive
       set -e DELTA_FEATURES
     end
   end
+
+  function update-fzf-theme --on-variable fish_terminal_color_theme
+    if test "$fish_terminal_color_theme" = "light"
+      set -gx FZF_DEFAULT_OPTS \
+       "--color=bg+:#ccd0da,bg:#eff1f5,spinner:#dc8a78,hl:#d20f39 \
+        --color=fg:#4c4f69,header:#d20f39,info:#8839ef,pointer:#dc8a78 \
+        --color=marker:#dc8a78,fg+:#4c4f69,prompt:#8839ef,hl+:#d20f39"
+    else
+      set -gx FZF_DEFAULT_OPTS \
+       "--color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8 \
+        --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
+        --color=marker:#f5e0dc,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8"
+    end
+  end
+
+  # Use Catppuccin Mocha until Fish has detected the terminal theme.
+  update-fzf-theme
 end
