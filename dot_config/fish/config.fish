@@ -2,6 +2,10 @@ if status is-interactive
   # Get rid of the default greeting.
   set fish_greeting
 
+  # Despite its name, this theme has Latte and Mocha variants, which Fish
+  # switches between to match the terminal theme.
+  fish_config theme choose catppuccin-mocha
+
   set -x SHELL (command -s fish)
 
   if command -s starship &> "/dev/null"
