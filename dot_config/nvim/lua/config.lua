@@ -307,7 +307,7 @@ require("lazy").setup({
         -- This keyword is often used in Rust code to mark comments justifying
         -- why the code inside an unsafe block is actually safe.
         SAFETY = { icon = "☢", color = "warning" },
-      }
+      },
     },
     keys = {
       {
@@ -350,10 +350,19 @@ require("lazy").setup({
   { "echasnovski/mini.comment", config = true },
   { "kylechui/nvim-surround", config = true },
   {
-    "ggandor/leap.nvim",
+    url = "https://codeberg.org/andyg/leap.nvim",
     name = "leap",
     config = function()
-      require("leap").add_default_mappings()
+      -- Sneak-style mappings (see `:help leap-mappings`).
+      local function leap_map(mode, lhs, rhs, desc)
+        vim.keymap.set(mode, lhs, rhs, { silent = true, desc = desc })
+      end
+
+      leap_map({ "n", "x", "o" }, "s", "<Plug>(leap-forward)", "Leap forward")
+      leap_map({ "n", "x", "o" }, "S", "<Plug>(leap-backward)", "Leap backward")
+      leap_map("n", "gs", "<Plug>(leap-from-window)", "Leap from window")
+      leap_map({ "x", "o" }, "x", "<Plug>(leap-forward-till)", "Leap till")
+      leap_map({ "x", "o" }, "X", "<Plug>(leap-backward-till)", "Leap till")
     end,
   },
   { "ggandor/leap-spooky.nvim", name = "leap-spooky", config = true },
@@ -483,7 +492,7 @@ vim.opt.guicursor = {
 -- Interface ⦃
 
 map("n", "<leader>q", ":qa<CR>", { desc = "Quit" })
-map("n", "<leader>Q", ":qa<CR>", { desc = "Force quit" })
+map("n", "<leader>Q", ":qa!<CR>", { desc = "Force quit" })
 
 -- Disable arrow keys in normal/visual mode so that I can break the habit.
 for _, direction in ipairs({ "up", "down", "left", "right" }) do
@@ -506,7 +515,7 @@ vim.opt.breakindent = true
 vim.api.nvim_create_autocmd("TextYankPost", {
   group = vim.api.nvim_create_augroup("YankFlash", {}),
   callback = function()
-    vim.highlight.on_yank({ higroup = "Visual", timeout = 300 })
+    vim.hl.on_yank({ higroup = "Visual", timeout = 300 })
   end,
 })
 
@@ -637,7 +646,7 @@ vim.opt.expandtab = true -- use spaces, not tab characters
 -- Use 80 characters as the maximum line length.
 local text_width = 80
 vim.opt.textwidth = text_width
-vim.opt.colorcolumn = { text_width + 1 }
+vim.opt.colorcolumn = tostring(text_width + 1)
 
 -- Stop the Rust ftplugin from fucking with the above.
 vim.g.rust_recommended_style = false
