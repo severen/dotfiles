@@ -64,6 +64,10 @@ require("lazy").setup({
     name = "catppuccin",
     priority = 1000,
     opts = {
+      -- Follow 'background', which Nvim detects from the terminal (OSC 11) and
+      -- keeps in sync with the system theme (DEC mode 2031).
+      flavour = "auto",
+      background = { light = "latte", dark = "mocha" },
       show_end_of_buffer = true,
       dim_inactive = { enabled = true },
       custom_highlights = function(colors)
@@ -465,8 +469,9 @@ require("lazy").setup({
 -- Use 24-bit colour like it's 1995!
 vim.opt.termguicolors = true
 
--- Load my default colorscheme of choice.
-vim.cmd.colorscheme("catppuccin-mocha")
+-- Load my default colorscheme of choice. The generic `catppuccin` scheme picks
+-- Latte or Mocha from 'background' and reloads whenever it changes.
+vim.cmd.colorscheme("catppuccin")
 
 -- The current mode is already displayed in the status line (by Lualine).
 vim.opt.showmode = false
