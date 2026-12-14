@@ -126,6 +126,16 @@ if status is-interactive
     command glow --style $theme $argv
   end
 
+  function btm --wraps btm
+    if test "$fish_terminal_color_theme" = "light"
+      set config "$XDG_CONFIG_HOME/bottom/themes/catppuccin-latte.toml"
+    else
+      set config "$XDG_CONFIG_HOME/bottom/themes/catppuccin-mocha.toml"
+    end
+
+    command btm --config_location $config $argv
+  end
+
   function update-delta-theme --on-variable fish_terminal_color_theme
     if test "$fish_terminal_color_theme" = "light"
       set -gx DELTA_FEATURES "+catppuccin-latte"
