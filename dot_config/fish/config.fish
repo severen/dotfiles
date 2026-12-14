@@ -120,27 +120,11 @@ if status is-interactive
     rm -f -- "$tmp"
   end
 
-  function system-color-scheme --description "Get the current system colour scheme"
-    set color_scheme (
-      busctl --user --json=short call \
-        "org.freedesktop.portal.Desktop" \
-        "/org/freedesktop/portal/desktop" \
-        "org.freedesktop.portal.Settings" \
-        ReadOne ss org.freedesktop.appearance color-scheme | jq .data[0].data
-    )
-
-    if test $color_scheme = 1
-      echo "dark"
-    else 
-      echo "light"
-    end
-  end
-
   function glow --wraps glow
-    if test (system-color-scheme) = "dark"
-      set theme "$XDG_CONFIG_HOME/glow/themes/catppuccin-mocha.json"
-    else
+    if test "$fish_terminal_color_theme" = "light"
       set theme "$XDG_CONFIG_HOME/glow/themes/catppuccin-latte.json"
+    else
+      set theme "$XDG_CONFIG_HOME/glow/themes/catppuccin-mocha.json"
     end
 
     command glow --style $theme $argv
