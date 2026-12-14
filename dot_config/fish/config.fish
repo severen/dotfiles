@@ -60,9 +60,7 @@ if status is-interactive
   end
 
   if command -s eza &> /dev/null
-    # TODO: Change this to use --hyperlink=auto once eza-community/eza#1059 is
-    #       merged.
-    set -l cmd "eza --color=auto --hyperlink --classify --group-directories-first" 
+    set -l cmd "eza --color=auto --hyperlink=auto --classify --group-directories-first"
     alias ls $cmd
     alias ll "$cmd --long --header --group --git"
     alias la "ll --all"
