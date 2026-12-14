@@ -4,6 +4,7 @@
   "dressing": { "branch": "master", "commit": "2d7c2db2507fa3c4956142ee607431ddb2828639" },
   "flit": { "branch": "main", "commit": "ef18183b22377741e154cffb5b914516381d3870" },
   "gitsigns": { "branch": "main", "commit": "18afa45c4ca6dc8aaf6dacaca7559fc5c290cb48" },
+  "hererocks": { "branch": "master", "commit": "ec31d070ae0076415c0175a2006b29496494d37a" },
   "lazy.nvim": { "branch": "main", "commit": "306a05526ada86a7b30af95c5cc81ffba93fef97" },
   "leap": { "branch": "main", "commit": "2f71549c519d8c047b3e3fd3c42261a6981998bc" },
   "leap-spooky": { "branch": "main", "commit": "5f44a1f63dc1c4ce50244e92da5bc0d8d1f6eb47" },
@@ -27,5 +28,5 @@
   "vim-mundo": { "branch": "master", "commit": "2ceda8c65f7b3f9066820729fc02003a09df91f9" },
   "vimtex": { "branch": "master", "commit": "6a46014652b57e62b7b40417ccd1f3214496d0c8" },
   "which-key": { "branch": "main", "commit": "3aab2147e74890957785941f0c1ad87d0a44c15a" },
-  "yazi.nvim": { "branch": "main", "commit": "9466389d99ee8e669fce8b78e96abd6b4ec0e560" }
+  "yazi.nvim": { "branch": "main", "commit": "86a4b3624796e962552bbb4ff0a25c0c5fd83d7a" }
 }
