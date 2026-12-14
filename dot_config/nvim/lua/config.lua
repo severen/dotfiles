@@ -85,7 +85,7 @@ require("lazy").setup({
     dependencies = { "kyazdani42/nvim-web-devicons" },
     opts = {
       options = {
-        theme = "catppuccin",
+        theme = "catppuccin-nvim",
         section_separators = { left = "", right = "" },
         -- Only display one 'global' status line rather than one per window.
         globalstatus = true,
@@ -419,7 +419,6 @@ require("lazy").setup({
           "ocaml_interface",
           "perl",
           "php",
-          "prolog",
           "python",
           "qmljs",
           "query",
