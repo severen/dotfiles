@@ -145,4 +145,12 @@ if status is-interactive
 
     command glow --style $theme $argv
   end
+
+  function update-delta-theme --on-variable fish_terminal_color_theme
+    if test "$fish_terminal_color_theme" = "light"
+      set -gx DELTA_FEATURES "+catppuccin-latte"
+    else
+      set -e DELTA_FEATURES
+    end
+  end
 end

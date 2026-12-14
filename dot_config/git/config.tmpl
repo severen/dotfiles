@@ -54,10 +54,18 @@
 
 [delta]
   navigate = true
-  features = line-numbers decorations
+  # Fish adds the `catppuccin-latte` feature via `$DELTA_FEATURES` on a light
+  # terminal.
+  features = line-numbers decorations catppuccin-mocha
   whitespace-error-style = 22 reverse
-  syntax-theme = Catppuccin Mocha
   hyperlinks = true
+
+[delta "catppuccin-mocha"]
+  syntax-theme = Catppuccin Mocha
+
+[delta "catppuccin-latte"]
+  syntax-theme = Catppuccin Latte
+  light = true
 
 [delta "decorations"]
   commit-decoration-style = bold yellow box ul
