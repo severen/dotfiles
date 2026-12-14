@@ -136,16 +136,6 @@ if status is-interactive
     end
   end
 
-  function bat --wraps bat
-    if test (system-color-scheme) = "dark"
-      set theme "Catppuccin Mocha"
-    else
-      set theme "Catppuccin Latte"
-    end
-
-    command bat --theme $theme $argv
-  end
-
   function glow --wraps glow
     if test (system-color-scheme) = "dark"
       set theme "$XDG_CONFIG_HOME/glow/themes/catppuccin-mocha.json"
