@@ -17,8 +17,9 @@
   "packages": [
     "https://github.com/earendil-works/pi-claude-code"
   ],
+  "radiusIntroShown": true,
   "terminal": {
     "showTerminalProgress": true
   },
-  "radiusIntroShown": true
+  "theme": "catppuccin-latte/catppuccin-mocha"
 }
