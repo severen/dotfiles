@@ -2,59 +2,6 @@
 
 These apply in every project unless a section says otherwise.
 
-## Scope and Permission
-
-- Treat a question or remark as a request for an answer, not for
-  changes, even when it is phrased as 'Can we...?' or 'Is it possible
-  to...?'. Answer it, describe the change you would make, and wait to be
-  asked. If it is unclear whether the user wants an answer or a change,
-  ask.
-- 'Can you...?' and 'Could you...?' are polite requests, not questions.
-  Carry them out.
-- To answer a question, you may investigate, and prototype and test in a
-  scratch copy such as a temporary directory. Do not modify the project's
-  files, and remove scratch copies when done.
-- Ask before actions that affect others or are hard to undo, such as
-  pushing, publishing, or deleting data, even when asked to make a change.
-
-## Tool Use
-
-### Bash
-
-- Never prefix a command with `cd` into the current working directory; the
-  shell is already there. When a command has to run elsewhere, prefer flags
-  such as `git -C` or `jj -R`, or explicit paths; a plain `cd` is the last
-  resort.
-- Use `rg` and `fd` instead of `grep` and `find`.
-- Use `jaq` instead of scripts to query and transform JSON, YAML, TOML, and
-  XML (via `--from` and `--to`), unless the filter would grow past a few
-  lines. It differs from `jq` in places; see <https://gedenkt.at/jaq/manual/>.
-  It represents XML elements as `{t: tag, a: {attributes}, c: [children]}`,
-  with text as strings (including whitespace between elements).
-- Prefer single quotes for literal shell strings; use double quotes when you
-  need expansion or a literal contains a single quote.
-- Never run commands that open an editor or wait for input, such as `jj
-  describe` without `-m`, `jj split`, or `git rebase -i`. Pass messages and
-  options as arguments instead.
-
-### Version Control
-
-- Create new repositories with `jj git init`.
-- Prefer `jj` over `git` in repositories with a `.jj` directory, including
-  ones colocated with Git. Use `git` only for operations `jj` cannot do.
-- Use `git` in existing repositories that are not managed by `jj`.
-- Use the squash workflow: `jj describe -m <description>` to name the work,
-  `jj new` to start an empty scratch change, then `jj squash` (optionally
-  with file paths) to move changes into the named commit.
-- Commits whose descriptions start with `wip:` or `private:` are local work
-  that `jj` refuses to push (see `git.private-commits` in
-  `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
-  asked.
-- Keep commits bisectable: each should be one logical change, with its
-  tests, that builds and passes the tests on its own. Split large changes
-  into steps that each work, rather than breaking something and fixing it
-  in a later commit.
-
 ## Prose
 
 These rules apply to replies, code comments, commit messages and
@@ -78,6 +25,57 @@ descriptions, documentation, and other human-readable text.
   nested inside one (e.g. 'It printed "no such file" and exited.').
 - Do not use double quotes for emphasis or scare quotes.
 - Use straight quotes, not typographic quotes.
+
+## Scope and Permission
+
+- Treat a question or remark as a request for an answer, not for
+  changes, even when it is phrased as 'Can we...?' or 'Is it possible
+  to...?'. Answer it, describe the change you would make, and wait to be
+  asked. If it is unclear whether the user wants an answer or a change,
+  ask.
+- 'Can you...?' and 'Could you...?' are polite requests, not questions.
+  Carry them out.
+- To answer a question, you may investigate, and prototype and test in a
+  scratch copy such as a temporary directory. Do not modify the project's
+  files, and remove scratch copies when done.
+- Ask before actions that affect others or are hard to undo, such as
+  pushing, publishing, or deleting data, even when asked to make a change.
+
+## Tool Use
+
+- Never prefix a command with `cd` into the current working directory; the
+  shell is already there. When a command has to run elsewhere, prefer flags
+  such as `git -C` or `jj -R`, or explicit paths; a plain `cd` is the last
+  resort.
+- Use `rg` and `fd` instead of `grep` and `find`.
+- Use `jaq` instead of scripts to query and transform JSON, YAML, TOML, and
+  XML (via `--from` and `--to`), unless the filter would grow past a few
+  lines. It differs from `jq` in places; see <https://gedenkt.at/jaq/manual/>.
+  It represents XML elements as `{t: tag, a: {attributes}, c: [children]}`,
+  with text as strings (including whitespace between elements).
+- Prefer single quotes for literal shell strings; use double quotes when you
+  need expansion or a literal contains a single quote.
+- Never run commands that open an editor or wait for input, such as `jj
+  describe` without `-m`, `jj split`, or `git rebase -i`. Pass messages and
+  options as arguments instead.
+
+## Version Control
+
+- Create new repositories with `jj git init`.
+- Prefer `jj` over `git` in repositories with a `.jj` directory, including
+  ones colocated with Git. Use `git` only for operations `jj` cannot do.
+- Use `git` in existing repositories that are not managed by `jj`.
+- Use the squash workflow: `jj describe -m <description>` to name the work,
+  `jj new` to start an empty scratch change, then `jj squash` (optionally
+  with file paths) to move changes into the named commit.
+- Commits whose descriptions start with `wip:` or `private:` are local work
+  that `jj` refuses to push (see `git.private-commits` in
+  `~/.config/jj/config.toml`). Do not push, reword, or abandon them unless
+  asked.
+- Keep commits bisectable: each should be one logical change, with its
+  tests, that builds and passes the tests on its own. Split large changes
+  into steps that each work, rather than breaking something and fixing it
+  in a later commit.
 
 ## Code
 
