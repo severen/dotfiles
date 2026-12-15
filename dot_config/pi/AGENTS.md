@@ -71,7 +71,7 @@ descriptions, documentation, and other human-readable text.
 These are defaults. Project instructions, existing conventions, and each
 project's tooling and configuration take precedence.
 
-### General
+### Formatting and Structure
 
 - Keep lines within 80 characters.
 - Indent with spaces unless the language's standard tooling requires tabs
@@ -83,6 +83,19 @@ project's tooling and configuration take precedence.
 - Use US English in symbols such as identifiers, keys, and command-line flags
   (e.g. `color`, `normalize`), matching common library and API usage. Keep the
   existing spelling of symbols from the codebase or external APIs.
+
+### Comments and Documentation
+
+- Do not write comments other than documentation and comments that
+  tooling requires (e.g. `# noqa`, `// biome-ignore`). Leave other
+  comments for the user to add during review.
+- In documentation, describe what an item is or does, what it accepts
+  and returns, and, when relevant, why it exists or behaves as it does.
+  Do not describe how it is implemented.
+- Document functions, methods, constructors, macros, and other callable
+  items in the imperative mood (e.g. 'Return the sum of the values.').
+- Document types, constants, fields, and other items with noun phrases
+  (e.g. 'An arbitrary-precision integer type that ...').
 
 ### Python
 
