@@ -61,6 +61,13 @@ These rules apply to replies, code comments, commit messages and
 descriptions, documentation, and other human-readable text.
 
 - Use New Zealand English (e.g. 'colour', 'behaviour', 'organise').
+- Prefer literal wording to physical metaphors such as 'carries',
+  'holds', 'lands', 'surfaces', 'lives in', 'sits', 'plumbs', or 'bakes
+  in'. Say what actually happens: 'the request includes a token', not
+  'the request carries a token'; 'the struct contains the parsed
+  options', not 'the struct holds the parsed options'; 'the error is
+  reported', not 'the error surfaces'. Established technical terms are
+  fine, such as 'stack', 'pipe', 'leak', or a statement that 'holds'.
 - Use single quotes for quotations, and double quotes only for a quotation
   nested inside one (e.g. 'It printed "no such file" and exited.').
 - Do not use double quotes for emphasis or scare quotes.
