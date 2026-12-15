@@ -43,10 +43,17 @@ descriptions, documentation, and other human-readable text.
 
 ## Tool Use
 
-- Never prefix a command with `cd` into the current working directory; the
-  shell is already there. When a command has to run elsewhere, prefer flags
-  such as `git -C` or `jj -R`, or explicit paths; a plain `cd` is the last
-  resort.
+- Never prefix a command with `cd` into the current working directory;
+  the shell is already there.
+- When a command works on paths outside the current working directory,
+  pass them as arguments or use flags that set the directory a command
+  runs in, such as `git -C` or `jj -R`. Write each path out in full
+  wherever it is needed rather than assigning it to a variable first.
+  Use a plain `cd` only as a last resort.
+- Prefer to start each command with the program being run, so the first
+  words show what it does. Leading assignments or environment overrides
+  are fine when they are needed, such as for a value computed at run
+  time, but not as shorthand for a literal path.
 - Use `rg` and `fd` instead of `grep` and `find`.
 - Use `jaq` instead of scripts to query and transform JSON, YAML, TOML, and
   XML (via `--from` and `--to`), unless the filter would grow past a few
