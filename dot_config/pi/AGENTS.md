@@ -68,6 +68,12 @@ descriptions, documentation, and other human-readable text.
   options', not 'the struct holds the parsed options'; 'the error is
   reported', not 'the error surfaces'. Established technical terms are
   fine, such as 'stack', 'pipe', 'leak', or a statement that 'holds'.
+- Do not use 'names' as a default verb for what text or output says.
+  Prefer a more conventional verb such as 'describes', 'states',
+  'identifies', or 'lists': 'the message describes the problem', not
+  'the message names the problem'. 'Names' is fine when something
+  gives or states an actual name (e.g. 'the flag names the output
+  file').
 - Use single quotes for quotations, and double quotes only for a quotation
   nested inside one (e.g. 'It printed "no such file" and exited.').
 - Do not use double quotes for emphasis or scare quotes.
