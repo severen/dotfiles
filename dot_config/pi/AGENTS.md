@@ -95,6 +95,10 @@ project's tooling and configuration take precedence.
 - Indent with spaces unless the language's standard tooling requires tabs
   (e.g. `gofmt` for Go).
 - Use blank lines to separate code into groups of related statements.
+- Put a blank line before control flow, including blocks such as `try`
+  and `with` and jumps such as `return` and `yield`. Leave it out when
+  the control flow starts a block, follows a docstring, or directly
+  follows assignments to variables it uses, such as a loop counter.
 - Order each file so it reads top to bottom: constants, types, and other
   declarations first, with types above the types they reference, then
   functions ordered with callers above callees.
