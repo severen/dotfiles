@@ -1,7 +1,7 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "defaultModel": "deepseek/DeepSeek-V4.1-Flash",
-  "defaultProvider": "sitehost",
+  "defaultModel": "claude-opus-5-5",
+  "defaultProvider": "claude-code",
   "defaultTools": [
     "+codemode"
   ],
