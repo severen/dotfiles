@@ -13,7 +13,7 @@
     "openrouter/typesafe/jev-router"
   ],
   "hideThinkingBlock": true,
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "packages": [
     "https://github.com/earendil-works/pi-claude-code"
   ],
