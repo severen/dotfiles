@@ -101,7 +101,9 @@ project's tooling and configuration take precedence.
   follows assignments to variables it uses, such as a loop counter.
 - Order each file so it reads top to bottom: constants, types, and other
   declarations first, with types above the types they reference, then
-  functions ordered with callers above callees.
+  functions ordered with callers above callees. Place constructs that
+  attach behaviour to a type, such as `impl` in Rust or `instance` in
+  Haskell, directly after the type.
 - Use US English in symbols such as identifiers, keys, and command-line flags
   (e.g. `color`, `normalize`), matching common library and API usage. Keep the
   existing spelling of symbols from the codebase or external APIs.
