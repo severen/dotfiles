@@ -1,0 +1,6 @@
+{{ if and (lookPath "dconf") (lookPath "gnome-shell") -}}
+#!/usr/bin/env bash
+
+# dconf.ini hash: {{ include "dconf.ini" | sha256sum }}
+dconf load / < {{ joinPath .chezmoi.sourceDir "dconf.ini" | quote }}
+{{ end -}}
