@@ -1,0 +1,36 @@
+{
+  "providers": {
+    "claude-code": {
+      "modelOverrides": {
+        // TODO: Fix this upstream by adding Mythos to Pi's built-in Anthropic
+        //       models, then remove these overrides. Until then,
+        //       pi-claude-code also treats mid-conversation tool changes as
+        //       unsupported for Mythos, which cannot be overridden here.
+        "claude-mythos-5-2": {
+          "name": "Claude Mythos 5.2",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 8,
+            "output": 40,
+            "cacheRead": 0.2,
+            "cacheWrite": 10
+          },
+          "thinkingLevelMap": { "off": null }
+        },
+        "claude-mythos-5-1": {
+          "name": "Claude Mythos 5.1",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "cost": {
+            "input": 10,
+            "output": 50,
+            "cacheRead": 0.25,
+            "cacheWrite": 12.5
+          },
+          "thinkingLevelMap": { "off": null }
+        }
+      }
+    }
+  }
+}
