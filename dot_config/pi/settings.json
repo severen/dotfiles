@@ -1,16 +1,17 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "defaultModel": "claude-opus-5-5",
+  "defaultModel": "claude-opus-5-6",
   "defaultProvider": "claude-code",
   "defaultTools": [
     "+codemode"
   ],
   "enabledModels": [
-    "sitehost/Qwen/Qwen4-35B-A3B",
+    "claude-code/claude-opus-5-6",
+    "claude-code/claude-fable-5-2",
     "sitehost/deepseek/DeepSeek-V4.1-Flash",
+    "sitehost/Qwen/Qwen4-35B-A3B",
     "claude-code/claude-opus-5-5",
-    "claude-code/claude-mythos-5-2",
-    "openrouter/typesafe/jev-router"
+    "claude-code/claude-mythos-5-2"
   ],
   "hideThinkingBlock": true,
   "lastChangelogVersion": "1.12.0",
